@@ -8,3 +8,5 @@ dist/
 *.egg-info/
 runs/
 *.sqlite3*
+.venv-study/
+.env
