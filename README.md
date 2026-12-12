@@ -1,10 +1,26 @@
-# Handoff Check · v0.2.0
+# Handoff Check · v0.3.0
 
 **接手一个长任务时，判断哪些交付物可以直接用，哪些要重新生成，哪些已被用户撤销。**
 
 Handoff Check 用 SQLite 记录每项要求的版本、依赖关系、输入摘要、交付摘要和验收回执。下一个执行者打开同一工作区即可恢复。它支持本地 Python 工具，也可以作为 Agent 在压缩上下文、切换执行者或进程重启时调用的验收层。
 
 [打开离线结果](evidence/index.html) · [36 条逐项结果](evidence/results.json) · [通用接口](handoff_check/core.py) · [接入自己的任务](examples/orders.py) · [LangGraph 中断示例](integrations/langgraph_demo.py)
+
+## v0.3.0 自主取证与跨 Agent 交接
+
+[下载 v0.3.0 完整包](https://github.com/xingchenyd/handoff-check/releases/download/v0.3.0/handoff-check-0.3.0.zip) · [实验报告](EXPERIMENT.md) · [交接命令与复现](REPRODUCE.md) · [业务场景](FIELD.md) · [逐例轨迹](handoff_check/static/field.json)
+
+Claude 从四条记录中选择两条交接。GPT 与 DeepSeek 在 LangGraph 和 PydanticAI 中分别接手，各自决定先查什么、是否继续、何时提交。每单最多调用两个不同的业务工具。新场景涵盖展览图录和播客剪辑。
+
+| 固定规则 | 模型交接后规则接手 | 模型取证后规则裁决 | 完全自主 |
+|---:|---:|---:|---:|
+| 84/96 | 88/96 | **91/96** | **91/96** |
+
+整体多通过 7 次，其中播客净增 11 次，图录净减 4 次。前任若漏掉关键线索，多个接手者可能一起查错工具。 每个项目只有 12 个不同的合成案例。两种措辞与四种接手组合共享这些案例，未验证总体成功率。
+
+在根目录执行 `python -X utf8 -m handoff_check.experiment` 可离线核对。解压打开 `evidence/index.html`，选择「自主取证」即可逐例对比。真实推断需显式使用 `--live`，会消耗账户额度。
+
+![Handoff Check 自主取证实测](evidence/field-preview.png)
 
 ## v0.2.0 跨业务验证
 

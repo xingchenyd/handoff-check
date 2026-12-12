@@ -1,12 +1,25 @@
 {
   "project": "handoff-check",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "platform": "Windows",
   "python": "3.13.9",
   "tests": {
     "core": {
-      "count": 29,
+      "count": 43,
       "tests": [
+        "test_budget_duplicate_and_early_stop",
+        "test_envelope_detects_drift_or_invented_notes",
+        "test_malformed_json_does_not_get_silently_replaced",
+        "test_only_selected_notes_cross_boundary",
+        "test_paired_arms_are_required",
+        "test_published_pairing",
+        "test_reference_policies_work_without_exposed_ids",
+        "test_relay_policy_preserves_suggestions_and_evidence",
+        "test_replay_cannot_make_fresh_requests",
+        "test_every_task_with_required_evidence",
+        "test_guard",
+        "test_policy_budget_and_decision",
+        "test_projection",
         "test_benchmark_results_and_control",
         "test_concurrent_claims_and_explicit_takeover",
         "test_durable_cancellation_and_blocking",
@@ -34,6 +47,7 @@
         "test_workspace_control_is_independently_accepted",
         "test_custom",
         "test_export_is_self_contained",
+        "test_field_snapshot_is_optional_and_escaped",
         "test_http",
         "test_transfer_optional_and_independent"
       ]
@@ -48,32 +62,46 @@
       ]
     }
   },
-  "replay": {
-    "study": true,
-    "prose": true,
-    "engines": [
-      "LangGraph",
-      "PydanticAI"
+  "engines": [
+    "LangGraph",
+    "PydanticAI"
+  ],
+  "offline_replay": [
+    "primary",
+    "prose",
+    "field"
+  ],
+  "field": {
+    "calls": 26,
+    "paired_runs": 96,
+    "distinct_cases": 12,
+    "variants": 2,
+    "arms": 4,
+    "relay_checks": [
+      "LangGraph to PydanticAI",
+      "PydanticAI to LangGraph",
+      "agent vs rule final decision"
     ]
   },
   "browser": {
     "name": "Chrome",
-    "headless": true,
     "modes": [
       "local",
       "offline"
     ],
     "widths": [
       1280,
-      390
+      390,
+      320
     ],
     "checks": [
-      "8 filter states",
-      "paired results",
-      "prose control",
-      "both JSON downloads",
-      "no horizontal overflow",
-      "no JS errors"
+      "filters",
+      "route comparison",
+      "case details",
+      "export fidelity",
+      "local benchmark rerun at 1280",
+      "overflow",
+      "JS errors"
     ]
   }
 }
