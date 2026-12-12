@@ -1,0 +1,45 @@
+{
+  "langgraph": "1.2.12",
+  "langgraph_checkpoint_sqlite": "3.2.0",
+  "thread_id": "monthly-review",
+  "model_calls": 0,
+  "separate_workers": true,
+  "checkpoint_matched": true,
+  "pause_next": [
+    "review"
+  ],
+  "finish_next": [],
+  "changes": {
+    "cancelled": [
+      "C"
+    ],
+    "sales": [
+      120,
+      45,
+      -10
+    ]
+  },
+  "invalidated": [
+    "A",
+    "C",
+    "D"
+  ],
+  "actions": {
+    "A": "run",
+    "B": "reuse",
+    "C": "cancel",
+    "D": "run"
+  },
+  "accepted_after_resume": [
+    "A",
+    "D"
+  ],
+  "retained_B_receipt": true,
+  "owners": {
+    "A": "agent-2",
+    "B": "agent-1",
+    "D": "agent-2"
+  },
+  "initial_report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+  "final_report": "月度经营简报\n净销量 155 件\n确认收入 108766 分"
+}

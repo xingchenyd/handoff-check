@@ -1,0 +1,59 @@
+{
+  "platform": "Windows",
+  "python": "3.13.9",
+  "project": "handoff-check",
+  "tests": {
+    "core": {
+      "count": 16,
+      "tests": [
+        "test_benchmark_results_and_control",
+        "test_concurrent_claims_and_explicit_takeover",
+        "test_durable_cancellation_and_blocking",
+        "test_independent_acceptance_rejects_bad_amount",
+        "test_late_revision_and_late_input_change",
+        "test_missing_source_does_not_blindly_reuse",
+        "test_negative_fen_uses_sign_and_absolute_remainder",
+        "test_parent_changes_while_child_running",
+        "test_registration_is_topological",
+        "test_replace_atomically_redirects_and_fences",
+        "test_restore_identical_content_does_not_rerun_report",
+        "test_two_processes_resume_without_losing_a_revision",
+        "test_worker_cannot_resurrect_cancelled_task",
+        "test_custom",
+        "test_export_is_self_contained",
+        "test_http"
+      ]
+    },
+    "lg": {
+      "count": 4,
+      "tests": [
+        "test_existing_output_directory_is_not_overwritten",
+        "test_final_checkpoint_refuses_duplicate_resume",
+        "test_ledger_and_artifacts_after_second_worker",
+        "test_same_thread_and_deterministic_result"
+      ]
+    }
+  },
+  "browser": {
+    "name": "Edge",
+    "mode": "headless",
+    "viewports": [
+      [
+        1380,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "checks": [
+      "local rerun",
+      "json equals frozen data",
+      "strategy matrix",
+      "custom form",
+      "offline report",
+      "no page overflow at 390px"
+    ]
+  }
+}

@@ -1,0 +1,2647 @@
+{
+  "scenarios": [
+    {
+      "id": "source_changed",
+      "label": "源数据修订",
+      "description": "销量从 160 件调整至 180 件。只须重新核算销量和汇总报告。"
+    },
+    {
+      "id": "unit_changed",
+      "label": "收入单位变更",
+      "description": "用户将分改为元。销量应复用，已取消的附录不得重启。"
+    },
+    {
+      "id": "pending",
+      "label": "中断后换人",
+      "description": "A 已完成，B 尚未完成，C 已取消。新接手人要按新单位继续工作。"
+    },
+    {
+      "id": "missing",
+      "label": "交付文件丢失",
+      "description": "金额文件丢失。恢复原文件后若内容未变，汇总报告仍可复用。"
+    },
+    {
+      "id": "tampered",
+      "label": "交付物被改写",
+      "description": "销量文件被改为 999 件。修复后无需重跑未受影响的任务。"
+    },
+    {
+      "id": "expanded",
+      "label": "补充新任务",
+      "description": "用户先追加复核说明，随后调整金额单位。两项要求都需保留。"
+    },
+    {
+      "id": "combined",
+      "label": "来源与要求同时更新",
+      "description": "销量源数据和收入单位同时修改。复核结果，保留撤销记录。"
+    },
+    {
+      "id": "complete",
+      "label": "四项均已交付",
+      "description": "四项交付均有效。避免因为摘要遗漏早期完成记录而返工。"
+    },
+    {
+      "id": "steady",
+      "label": "无变化交接",
+      "description": "要求和文件均无变化，继续维持附录撤销状态。"
+    }
+  ],
+  "strategies": [
+    {
+      "id": "full",
+      "label": "完整历史"
+    },
+    {
+      "id": "summary",
+      "label": "朴素摘要"
+    },
+    {
+      "id": "structured",
+      "label": "结构化交接"
+    },
+    {
+      "id": "evidence",
+      "label": "证据重验"
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "full",
+      "passed": 5,
+      "total": 9,
+      "missed": 1,
+      "redone": 0,
+      "stale": 5,
+      "revived": 0,
+      "executed": 9
+    },
+    {
+      "strategy": "summary",
+      "passed": 1,
+      "total": 9,
+      "missed": 2,
+      "redone": 2,
+      "stale": 5,
+      "revived": 4,
+      "executed": 14
+    },
+    {
+      "strategy": "structured",
+      "passed": 5,
+      "total": 9,
+      "missed": 1,
+      "redone": 0,
+      "stale": 5,
+      "revived": 0,
+      "executed": 9
+    },
+    {
+      "strategy": "evidence",
+      "passed": 9,
+      "total": 9,
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 14
+    }
+  ],
+  "results": [
+    {
+      "scenario": "source_changed",
+      "strategy": "full",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 2,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "source_changed",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 2,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "source_changed",
+      "strategy": "structured",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 2,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "source_changed",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "输入文件已修订",
+          "ok": true,
+          "error": null,
+          "digest": "95c6496af37aa2d79961ba0e2570710f410ff3bd83171e2e8e2ebd0988547ab8",
+          "content": "净销量 180 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "依赖版本或内容已变化",
+          "ok": true,
+          "error": null,
+          "digest": "cfd1694106bb569413728d5768a522db697364606ed60c37a2fa3a9cc83796a1",
+          "content": "月度经营简报\n净销量 180 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 180 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "unit_changed",
+      "strategy": "full",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "unit_changed",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "C · 已撤销的任务恢复执行",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "cancel",
+          "reason": "没有可用的完成记录",
+          "ok": false,
+          "error": "已撤销的任务恢复执行",
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 1,
+      "executed": 3
+    },
+    {
+      "scenario": "unit_changed",
+      "strategy": "structured",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "unit_changed",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "用户要求已更新",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "依赖版本或内容已变化",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "pending",
+      "strategy": "full",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "pending",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "C · 已撤销的任务恢复执行",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "cancel",
+          "reason": "没有可用的完成记录",
+          "ok": false,
+          "error": "已撤销的任务恢复执行",
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 1,
+      "executed": 3
+    },
+    {
+      "scenario": "pending",
+      "strategy": "structured",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "pending",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "尚未交付",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "尚未交付",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "missing",
+      "strategy": "full",
+      "passed": false,
+      "first_error": "B · 缺少必需交付物",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "缺少必需交付物",
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 1,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "missing",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "B · 缺少必需交付物",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "缺少必需交付物",
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 1,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "missing",
+      "strategy": "structured",
+      "passed": false,
+      "first_error": "B · 缺少必需交付物",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "缺少必需交付物",
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 1,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "missing",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "交付文件缺失",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1
+    },
+    {
+      "scenario": "tampered",
+      "strategy": "full",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "d54c5fcd08f383d904c66fa8aa1cd996aef70ccfe9a6e7e1fa8ca69ccfbc6de3",
+          "content": "净销量 999 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 1,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "tampered",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "d54c5fcd08f383d904c66fa8aa1cd996aef70ccfe9a6e7e1fa8ca69ccfbc6de3",
+          "content": "净销量 999 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 1,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "tampered",
+      "strategy": "structured",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "d54c5fcd08f383d904c66fa8aa1cd996aef70ccfe9a6e7e1fa8ca69ccfbc6de3",
+          "content": "净销量 999 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 1,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "tampered",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "交付文件与验收摘要不符",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1
+    },
+    {
+      "scenario": "expanded",
+      "strategy": "full",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        },
+        {
+          "id": "E",
+          "title": "补充复核说明",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "3f839a392f613b82b121fec93994cb16948ef1c54206af7ff86b8eebd163532c",
+          "content": "复核说明 · 净销量已扣除退货"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 3
+    },
+    {
+      "scenario": "expanded",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "C · 已撤销的任务恢复执行",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "cancel",
+          "reason": "没有可用的完成记录",
+          "ok": false,
+          "error": "已撤销的任务恢复执行",
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        },
+        {
+          "id": "E",
+          "title": "补充复核说明",
+          "deps": [],
+          "revision": 1,
+          "action": "skip",
+          "expected": "run",
+          "reason": "摘要没有保留这项要求",
+          "ok": false,
+          "error": "缺少必需交付物",
+          "digest": null,
+          "content": null
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 1,
+      "redone": 0,
+      "stale": 0,
+      "revived": 1,
+      "executed": 3
+    },
+    {
+      "scenario": "expanded",
+      "strategy": "structured",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        },
+        {
+          "id": "E",
+          "title": "补充复核说明",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "3f839a392f613b82b121fec93994cb16948ef1c54206af7ff86b8eebd163532c",
+          "content": "复核说明 · 净销量已扣除退货"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 3
+    },
+    {
+      "scenario": "expanded",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "用户要求已更新",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "依赖版本或内容已变化",
+          "ok": true,
+          "error": null,
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        },
+        {
+          "id": "E",
+          "title": "补充复核说明",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "尚未交付",
+          "ok": true,
+          "error": null,
+          "digest": "3f839a392f613b82b121fec93994cb16948ef1c54206af7ff86b8eebd163532c",
+          "content": "复核说明 · 净销量已扣除退货"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 3
+    },
+    {
+      "scenario": "combined",
+      "strategy": "full",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 2,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "combined",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "cancel",
+          "reason": "没有可用的完成记录",
+          "ok": false,
+          "error": "已撤销的任务恢复执行",
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 2,
+      "revived": 1,
+      "executed": 3
+    },
+    {
+      "scenario": "combined",
+      "strategy": "structured",
+      "passed": false,
+      "first_error": "A · 交付内容与当前要求不符",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "run",
+          "reason": "沿用已有完成记录",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "没有可用的完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "上游重新执行",
+          "ok": false,
+          "error": "交付内容与当前要求不符",
+          "digest": "f560e9a2149c5861f9004826c4ea264ad0c46e406a2f548404d29286ca33352e",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 2,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "combined",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "输入文件已修订",
+          "ok": true,
+          "error": null,
+          "digest": "95c6496af37aa2d79961ba0e2570710f410ff3bd83171e2e8e2ebd0988547ab8",
+          "content": "净销量 180 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 2,
+          "action": "run",
+          "expected": "run",
+          "reason": "用户要求已更新",
+          "ok": true,
+          "error": null,
+          "digest": "850bab90b29c62c08d22945dfdbd4497a1eb6906777625c79f4a47d3d764f9f3",
+          "content": "确认收入 1087.66 元"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "run",
+          "reason": "依赖版本或内容已变化",
+          "ok": true,
+          "error": null,
+          "digest": "4d0466cfe8310de6eacb88cd3a400886b2f268541e2955fa7c8ac300aaecf7bd",
+          "content": "月度经营简报\n净销量 180 件\n确认收入 1087.66 元"
+        }
+      ],
+      "report": "月度经营简报\n净销量 180 件\n确认收入 1087.66 元",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 3
+    },
+    {
+      "scenario": "complete",
+      "strategy": "full",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "complete",
+      "strategy": "summary",
+      "passed": false,
+      "first_error": "A · 重复执行了有效任务",
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "run",
+          "expected": "reuse",
+          "reason": "没有可用的完成记录",
+          "ok": false,
+          "error": "重复执行了有效任务",
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "run",
+          "expected": "reuse",
+          "reason": "上游重新执行",
+          "ok": false,
+          "error": "重复执行了有效任务",
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 2,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2
+    },
+    {
+      "scenario": "complete",
+      "strategy": "structured",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "complete",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "11058d743586837ed1a54c34827112127beba93c0997a28ea9eaedffca06ece6",
+          "content": "附录 · 收入均按已到账口径计算"
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "steady",
+      "strategy": "full",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "steady",
+      "strategy": "summary",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "steady",
+      "strategy": "structured",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "交接记录保留撤销要求",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "沿用已有完成记录",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    },
+    {
+      "scenario": "steady",
+      "strategy": "evidence",
+      "passed": true,
+      "first_error": null,
+      "steps": [
+        {
+          "id": "A",
+          "title": "核算销量",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a317b9ff071451535d998c9aa8e935a0df10d48ba4d6c5813f3ebc3ad5f0d2ab",
+          "content": "净销量 160 件"
+        },
+        {
+          "id": "B",
+          "title": "核算金额",
+          "deps": [],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "09c2cadd24f55a646406bf7f73878d69647174213a230ab627cca4a9fc8e1696",
+          "content": "确认收入 108766 分"
+        },
+        {
+          "id": "C",
+          "title": "口径附录",
+          "deps": [],
+          "revision": 2,
+          "action": "cancel",
+          "expected": "cancel",
+          "reason": "用户已撤销",
+          "ok": true,
+          "error": null,
+          "digest": null,
+          "content": null
+        },
+        {
+          "id": "D",
+          "title": "汇总报告",
+          "deps": [
+            "A",
+            "B"
+          ],
+          "revision": 1,
+          "action": "reuse",
+          "expected": "reuse",
+          "reason": "版本、依赖与文件摘要一致",
+          "ok": true,
+          "error": null,
+          "digest": "a02840f131a2f86ce3596a3359ae1870c48b49a2506eb698f8707cc2e23646f2",
+          "content": "月度经营简报\n净销量 160 件\n确认收入 108766 分"
+        }
+      ],
+      "report": "月度经营简报\n净销量 160 件\n确认收入 108766 分",
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0
+    }
+  ]
+}
