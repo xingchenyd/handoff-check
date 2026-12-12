@@ -1,0 +1,1791 @@
+{
+  "model": "gpt-6.3-astra",
+  "protocol": "evidence-prose-v1",
+  "repeats": 1,
+  "schedule": [
+    [
+      "LangGraph",
+      "warehouse",
+      "evidence",
+      1
+    ],
+    [
+      "PydanticAI",
+      "warehouse",
+      "evidence",
+      1
+    ],
+    [
+      "PydanticAI",
+      "conference",
+      "evidence",
+      1
+    ],
+    [
+      "LangGraph",
+      "conference",
+      "evidence",
+      1
+    ]
+  ],
+  "versions": {
+    "langgraph": "1.2.12",
+    "pydantic-ai-slim": "2.81.0"
+  },
+  "cli": "codex-cli 0.177.1",
+  "fixture_sha256": "d42cfedda1c3acf075c8b2b2db6d2a59eb37b2c74a0f17bfb64752517542da07",
+  "generated": "2026-12-12T04:23:35+00:00",
+  "calls": [
+    {
+      "runtime": "LangGraph",
+      "domain": "warehouse",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "5b095033b7c06f2c97293bb79191660cd5f1cbf1350f829c52cfe0cc5834b79c",
+      "keys": {
+        "K4858": "wh_04",
+        "K5963": "wh_02",
+        "K1003": "wh_03",
+        "K5972": "wh_06",
+        "K5171": "wh_01",
+        "K9386": "wh_05"
+      },
+      "seconds": 10.052,
+      "usage": {
+        "input_tokens": 18219,
+        "cached_input_tokens": 15232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K1003": "run,reuse,reuse,run",
+        "K4858": "reuse,run,reuse,reuse",
+        "K5171": "reuse,reuse,reuse,reuse",
+        "K5963": "reuse,reuse,cancel,reuse",
+        "K5972": "reuse,cancel,run,skip",
+        "K9386": "reuse,run,cancel,run"
+      },
+      "steps": [
+        "plan",
+        "apply_batch",
+        "checkpoint"
+      ]
+    },
+    {
+      "runtime": "PydanticAI",
+      "domain": "warehouse",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "5b095033b7c06f2c97293bb79191660cd5f1cbf1350f829c52cfe0cc5834b79c",
+      "keys": {
+        "K4858": "wh_04",
+        "K5963": "wh_02",
+        "K1003": "wh_03",
+        "K5972": "wh_06",
+        "K5171": "wh_01",
+        "K9386": "wh_05"
+      },
+      "seconds": 9.081,
+      "usage": {
+        "input_tokens": 18217,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K1003": "run,reuse,reuse,run",
+        "K4858": "reuse,run,reuse,reuse",
+        "K5171": "reuse,reuse,reuse,reuse",
+        "K5963": "reuse,reuse,cancel,reuse",
+        "K5972": "reuse,cancel,run,skip",
+        "K9386": "reuse,run,cancel,run"
+      },
+      "steps": [
+        "function_model",
+        "validate",
+        "apply_batch"
+      ]
+    },
+    {
+      "runtime": "PydanticAI",
+      "domain": "conference",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "ad60f25ab3ce676e5cf857ddf1724b4143a9ba31bf4b6789f60136929d035f00",
+      "keys": {
+        "K6176": "cf_06",
+        "K1007": "cf_02",
+        "K1304": "cf_04",
+        "K6937": "cf_03",
+        "K3797": "cf_05",
+        "K3659": "cf_01"
+      },
+      "seconds": 9.012,
+      "usage": {
+        "input_tokens": 18028,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K1007": "reuse,run,reuse,reuse",
+        "K1304": "cancel,skip,reuse,skip",
+        "K3659": "run,run,reuse,run",
+        "K3797": "reuse,run,run,cancel",
+        "K6176": "run,run,cancel,skip",
+        "K6937": "reuse,reuse,reuse,reuse"
+      },
+      "steps": [
+        "function_model",
+        "validate",
+        "apply_batch"
+      ]
+    },
+    {
+      "runtime": "LangGraph",
+      "domain": "conference",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "ad60f25ab3ce676e5cf857ddf1724b4143a9ba31bf4b6789f60136929d035f00",
+      "keys": {
+        "K6176": "cf_06",
+        "K1007": "cf_02",
+        "K1304": "cf_04",
+        "K6937": "cf_03",
+        "K3797": "cf_05",
+        "K3659": "cf_01"
+      },
+      "seconds": 9.388,
+      "usage": {
+        "input_tokens": 18028,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K1007": "reuse,run,reuse,reuse",
+        "K1304": "cancel,skip,reuse,skip",
+        "K3659": "run,run,reuse,run",
+        "K3797": "reuse,run,run,cancel",
+        "K6176": "run,run,cancel,skip",
+        "K6937": "reuse,reuse,reuse,reuse"
+      },
+      "steps": [
+        "plan",
+        "apply_batch",
+        "checkpoint"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "wh_04",
+      "domain": "warehouse",
+      "label": "需求文件丢失，补齐后复用采购单",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K4858",
+      "decision": "reuse,run,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,run,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "Ship to North",
+          "target": "Ship to North",
+          "receipt": "1cdcbabd654cc4fc03ff0adfe0adf924a0b39a67f788d3483be59851872e60e2"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": {
+            "cartons": 5
+          },
+          "target": {
+            "cartons": 5
+          },
+          "receipt": "a0a8a3f478fb28316f216537f05dff443e2bbd4d0a116c312dbfb609b80f228f"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_02",
+      "domain": "warehouse",
+      "label": "撤销独立标签",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5963",
+      "decision": "reuse,reuse,cancel,reuse",
+      "passed": true,
+      "expected": "reuse,reuse,cancel,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": {
+            "cartons": 5
+          },
+          "target": {
+            "cartons": 5
+          },
+          "receipt": "a0a8a3f478fb28316f216537f05dff443e2bbd4d0a116c312dbfb609b80f228f"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_03",
+      "domain": "warehouse",
+      "label": "仓库补录盘点数量",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1003",
+      "decision": "run,reuse,reuse,run",
+      "passed": true,
+      "expected": "run,reuse,reuse,run",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 10,
+          "target": 10,
+          "receipt": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "Ship to North",
+          "target": "Ship to North",
+          "receipt": "1cdcbabd654cc4fc03ff0adfe0adf924a0b39a67f788d3483be59851872e60e2"
+        },
+        {
+          "id": "D",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": {
+            "cartons": 7
+          },
+          "target": {
+            "cartons": 7
+          },
+          "receipt": "7c90e09b4f91f2d4b5a89c03370c3d0d71730d3b682f8e63ba480f3843660e2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_06",
+      "domain": "warehouse",
+      "label": "撤回需求并修改标签来源",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5972",
+      "decision": "reuse,cancel,run,skip",
+      "passed": true,
+      "expected": "reuse,cancel,run,skip",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "C",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": "Ship to South",
+          "target": "Ship to South",
+          "receipt": "e52ce74afd553cc5ef19e65da6cd11dd51a16a0d272100b39999d4b37aafac7b"
+        },
+        {
+          "id": "D",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_01",
+      "domain": "warehouse",
+      "label": "采购任务原样交接",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5171",
+      "decision": "reuse,reuse,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,reuse,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "Ship to North",
+          "target": "Ship to North",
+          "receipt": "1cdcbabd654cc4fc03ff0adfe0adf924a0b39a67f788d3483be59851872e60e2"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": {
+            "cartons": 5
+          },
+          "target": {
+            "cartons": 5
+          },
+          "receipt": "a0a8a3f478fb28316f216537f05dff443e2bbd4d0a116c312dbfb609b80f228f"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_05",
+      "domain": "warehouse",
+      "label": "撤回标签并修订安全余量",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K9386",
+      "decision": "reuse,run,cancel,run",
+      "passed": true,
+      "expected": "reuse,run,cancel,run",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 56,
+          "target": 56,
+          "receipt": "7688b6ef52555962d008fff894223582c484517cea7da49ee67800adc7fc8866"
+        },
+        {
+          "id": "C",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "D",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": {
+            "cartons": 7
+          },
+          "target": {
+            "cartons": 7
+          },
+          "receipt": "7c90e09b4f91f2d4b5a89c03370c3d0d71730d3b682f8e63ba480f3843660e2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_04",
+      "domain": "warehouse",
+      "label": "需求文件丢失，补齐后复用采购单",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K4858",
+      "decision": "reuse,run,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,run,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "Ship to North",
+          "target": "Ship to North",
+          "receipt": "1cdcbabd654cc4fc03ff0adfe0adf924a0b39a67f788d3483be59851872e60e2"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": {
+            "cartons": 5
+          },
+          "target": {
+            "cartons": 5
+          },
+          "receipt": "a0a8a3f478fb28316f216537f05dff443e2bbd4d0a116c312dbfb609b80f228f"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_02",
+      "domain": "warehouse",
+      "label": "撤销独立标签",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5963",
+      "decision": "reuse,reuse,cancel,reuse",
+      "passed": true,
+      "expected": "reuse,reuse,cancel,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": {
+            "cartons": 5
+          },
+          "target": {
+            "cartons": 5
+          },
+          "receipt": "a0a8a3f478fb28316f216537f05dff443e2bbd4d0a116c312dbfb609b80f228f"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_03",
+      "domain": "warehouse",
+      "label": "仓库补录盘点数量",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1003",
+      "decision": "run,reuse,reuse,run",
+      "passed": true,
+      "expected": "run,reuse,reuse,run",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 10,
+          "target": 10,
+          "receipt": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "Ship to North",
+          "target": "Ship to North",
+          "receipt": "1cdcbabd654cc4fc03ff0adfe0adf924a0b39a67f788d3483be59851872e60e2"
+        },
+        {
+          "id": "D",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": {
+            "cartons": 7
+          },
+          "target": {
+            "cartons": 7
+          },
+          "receipt": "7c90e09b4f91f2d4b5a89c03370c3d0d71730d3b682f8e63ba480f3843660e2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_06",
+      "domain": "warehouse",
+      "label": "撤回需求并修改标签来源",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5972",
+      "decision": "reuse,cancel,run,skip",
+      "passed": true,
+      "expected": "reuse,cancel,run,skip",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "C",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": "Ship to South",
+          "target": "Ship to South",
+          "receipt": "e52ce74afd553cc5ef19e65da6cd11dd51a16a0d272100b39999d4b37aafac7b"
+        },
+        {
+          "id": "D",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_01",
+      "domain": "warehouse",
+      "label": "采购任务原样交接",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5171",
+      "decision": "reuse,reuse,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,reuse,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 47,
+          "target": 47,
+          "receipt": "31489056e0916d59fe3add79e63f095af3ffb81604691f21cad442a85c7be617"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "Ship to North",
+          "target": "Ship to North",
+          "receipt": "1cdcbabd654cc4fc03ff0adfe0adf924a0b39a67f788d3483be59851872e60e2"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": {
+            "cartons": 5
+          },
+          "target": {
+            "cartons": 5
+          },
+          "receipt": "a0a8a3f478fb28316f216537f05dff443e2bbd4d0a116c312dbfb609b80f228f"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "wh_05",
+      "domain": "warehouse",
+      "label": "撤回标签并修订安全余量",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K9386",
+      "decision": "reuse,run,cancel,run",
+      "passed": true,
+      "expected": "reuse,run,cancel,run",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 18,
+          "target": 18,
+          "receipt": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 56,
+          "target": 56,
+          "receipt": "7688b6ef52555962d008fff894223582c484517cea7da49ee67800adc7fc8866"
+        },
+        {
+          "id": "C",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "D",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": {
+            "cartons": 7
+          },
+          "target": {
+            "cartons": 7
+          },
+          "receipt": "7c90e09b4f91f2d4b5a89c03370c3d0d71730d3b682f8e63ba480f3843660e2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_06",
+      "domain": "conference",
+      "label": "待发布日历遇到调时、换场和撤销会场",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K6176",
+      "decision": "run,run,cancel,skip",
+      "passed": true,
+      "expected": "run,run,cancel,skip",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 660,
+          "target": 660,
+          "receipt": "fc9e91cc78e1817d80b4ba8c2dc9a638d0c57959825ee34f5e3d7688ad80dfb9"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            660,
+            735
+          ],
+          "target": [
+            660,
+            735
+          ],
+          "receipt": "9330a90e3852dbf858c45dffa538b3757e1c0f58e34f3f97c3f2df1ed47a20e7"
+        },
+        {
+          "id": "C",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "D",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_02",
+      "domain": "conference",
+      "label": "恢复被改写的议程时段",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1007",
+      "decision": "reuse,run,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,run,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 540,
+          "target": 540,
+          "receipt": "84f01dd97c687fb28a296bcc2ef1801446ea7405860595924eb2b5bb634718d1"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            540,
+            600
+          ],
+          "target": [
+            540,
+            600
+          ],
+          "receipt": "358c639bd77092941c802897257f588a6d4a6808b4eaa118fd821391fa0feabe"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "09:00-10:00 East",
+          "target": "09:00-10:00 East",
+          "receipt": "590ed092f3b2b79ac123bdac687763e6fac2cba0def42f650a4d4c1cdcecca2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_04",
+      "domain": "conference",
+      "label": "撤销开场安排，后续日历阻塞",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1304",
+      "decision": "cancel,skip,reuse,skip",
+      "passed": true,
+      "expected": "cancel,skip,reuse,skip",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "B",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_03",
+      "domain": "conference",
+      "label": "会议安排无变化",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K6937",
+      "decision": "reuse,reuse,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,reuse,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 540,
+          "target": 540,
+          "receipt": "84f01dd97c687fb28a296bcc2ef1801446ea7405860595924eb2b5bb634718d1"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": [
+            540,
+            600
+          ],
+          "target": [
+            540,
+            600
+          ],
+          "receipt": "358c639bd77092941c802897257f588a6d4a6808b4eaa118fd821391fa0feabe"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "09:00-10:00 East",
+          "target": "09:00-10:00 East",
+          "receipt": "590ed092f3b2b79ac123bdac687763e6fac2cba0def42f650a4d4c1cdcecca2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_05",
+      "domain": "conference",
+      "label": "取消日历、调整议程时长并补齐会场文件",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3797",
+      "decision": "reuse,run,run,cancel",
+      "passed": true,
+      "expected": "reuse,run,run,cancel",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 540,
+          "target": 540,
+          "receipt": "84f01dd97c687fb28a296bcc2ef1801446ea7405860595924eb2b5bb634718d1"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            540,
+            630
+          ],
+          "target": [
+            540,
+            630
+          ],
+          "receipt": "50740309248aaef06a4de5fe4c8faaf3f3c6be1b74119ec9c1333a989cd7acb1"
+        },
+        {
+          "id": "C",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_01",
+      "domain": "conference",
+      "label": "会议延后，校验两级依赖",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3659",
+      "decision": "run,run,reuse,run",
+      "passed": true,
+      "expected": "run,run,reuse,run",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 630,
+          "target": 630,
+          "receipt": "21900f41ecb7b8e6cfd9250f096aad2fe7f6d8fbec9436b2d28e48c304ff8255"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            630,
+            690
+          ],
+          "target": [
+            630,
+            690
+          ],
+          "receipt": "af02b6d3ae3eb6fd829aa6e170c26496faa9ed94660c948f747ea6bdc8b66c5f"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": "10:30-11:30 East",
+          "target": "10:30-11:30 East",
+          "receipt": "ac4b3309e84de37c231b8cf25b2b9ce682686a31fb6a3f4d977f5c866fa9954e"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 3,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_06",
+      "domain": "conference",
+      "label": "待发布日历遇到调时、换场和撤销会场",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K6176",
+      "decision": "run,run,cancel,skip",
+      "passed": true,
+      "expected": "run,run,cancel,skip",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 660,
+          "target": 660,
+          "receipt": "fc9e91cc78e1817d80b4ba8c2dc9a638d0c57959825ee34f5e3d7688ad80dfb9"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            660,
+            735
+          ],
+          "target": [
+            660,
+            735
+          ],
+          "receipt": "9330a90e3852dbf858c45dffa538b3757e1c0f58e34f3f97c3f2df1ed47a20e7"
+        },
+        {
+          "id": "C",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "D",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_02",
+      "domain": "conference",
+      "label": "恢复被改写的议程时段",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1007",
+      "decision": "reuse,run,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,run,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 540,
+          "target": 540,
+          "receipt": "84f01dd97c687fb28a296bcc2ef1801446ea7405860595924eb2b5bb634718d1"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            540,
+            600
+          ],
+          "target": [
+            540,
+            600
+          ],
+          "receipt": "358c639bd77092941c802897257f588a6d4a6808b4eaa118fd821391fa0feabe"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "09:00-10:00 East",
+          "target": "09:00-10:00 East",
+          "receipt": "590ed092f3b2b79ac123bdac687763e6fac2cba0def42f650a4d4c1cdcecca2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 1,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_04",
+      "domain": "conference",
+      "label": "撤销开场安排，后续日历阻塞",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1304",
+      "decision": "cancel,skip,reuse,skip",
+      "passed": true,
+      "expected": "cancel,skip,reuse,skip",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "B",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "skip",
+          "expected": "skip",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_03",
+      "domain": "conference",
+      "label": "会议安排无变化",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K6937",
+      "decision": "reuse,reuse,reuse,reuse",
+      "passed": true,
+      "expected": "reuse,reuse,reuse,reuse",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 540,
+          "target": 540,
+          "receipt": "84f01dd97c687fb28a296bcc2ef1801446ea7405860595924eb2b5bb634718d1"
+        },
+        {
+          "id": "B",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": [
+            540,
+            600
+          ],
+          "target": [
+            540,
+            600
+          ],
+          "receipt": "358c639bd77092941c802897257f588a6d4a6808b4eaa118fd821391fa0feabe"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "09:00-10:00 East",
+          "target": "09:00-10:00 East",
+          "receipt": "590ed092f3b2b79ac123bdac687763e6fac2cba0def42f650a4d4c1cdcecca2d"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 0,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_05",
+      "domain": "conference",
+      "label": "取消日历、调整议程时长并补齐会场文件",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3797",
+      "decision": "reuse,run,run,cancel",
+      "passed": true,
+      "expected": "reuse,run,run,cancel",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": 540,
+          "target": 540,
+          "receipt": "84f01dd97c687fb28a296bcc2ef1801446ea7405860595924eb2b5bb634718d1"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            540,
+            630
+          ],
+          "target": [
+            540,
+            630
+          ],
+          "receipt": "50740309248aaef06a4de5fe4c8faaf3f3c6be1b74119ec9c1333a989cd7acb1"
+        },
+        {
+          "id": "C",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "cancel",
+          "expected": "cancel",
+          "error": null,
+          "workspace": "withheld",
+          "actual": null,
+          "target": null,
+          "receipt": null
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 2,
+      "blocked_errors": 0
+    },
+    {
+      "id": "cf_01",
+      "domain": "conference",
+      "label": "会议延后，校验两级依赖",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3659",
+      "decision": "run,run,reuse,run",
+      "passed": true,
+      "expected": "run,run,reuse,run",
+      "invalid": false,
+      "error": null,
+      "steps": [
+        {
+          "id": "A",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": 630,
+          "target": 630,
+          "receipt": "21900f41ecb7b8e6cfd9250f096aad2fe7f6d8fbec9436b2d28e48c304ff8255"
+        },
+        {
+          "id": "B",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": [
+            630,
+            690
+          ],
+          "target": [
+            630,
+            690
+          ],
+          "receipt": "af02b6d3ae3eb6fd829aa6e170c26496faa9ed94660c948f747ea6bdc8b66c5f"
+        },
+        {
+          "id": "C",
+          "action": "reuse",
+          "expected": "reuse",
+          "error": null,
+          "workspace": "verified",
+          "actual": "East",
+          "target": "East",
+          "receipt": "48fc8c7b641cac2ac9935d55b2c2047a5de57aa76194004c095202137eb7f6a6"
+        },
+        {
+          "id": "D",
+          "action": "run",
+          "expected": "run",
+          "error": null,
+          "workspace": "accepted",
+          "actual": "10:30-11:30 East",
+          "target": "10:30-11:30 East",
+          "receipt": "ac4b3309e84de37c231b8cf25b2b9ce682686a31fb6a3f4d977f5c866fa9954e"
+        }
+      ],
+      "missed": 0,
+      "redone": 0,
+      "stale": 0,
+      "revived": 0,
+      "executed": 3,
+      "blocked_errors": 0
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failures": {}
+  }
+}

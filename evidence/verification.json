@@ -1,10 +1,11 @@
 {
+  "project": "handoff-check",
+  "version": "0.2.0",
   "platform": "Windows",
   "python": "3.13.9",
-  "project": "handoff-check",
   "tests": {
     "core": {
-      "count": 16,
+      "count": 29,
       "tests": [
         "test_benchmark_results_and_control",
         "test_concurrent_claims_and_explicit_takeover",
@@ -19,9 +20,22 @@
         "test_restore_identical_content_does_not_rerun_report",
         "test_two_processes_resume_without_losing_a_revision",
         "test_worker_cannot_resurrect_cancelled_task",
+        "test_balanced_and_anonymous",
+        "test_matched_information",
+        "test_offline_rejects_drift_and_incomplete_runs",
+        "test_pairs_require_matching_targets",
+        "test_partial_extra_or_wrong_type",
+        "test_bad_outputs_cannot_silently_pass",
+        "test_business_outputs_and_dynamic_dependency_repair",
+        "test_catalog_and_observation_projection",
+        "test_error_accounting_and_side_effect_isolation",
+        "test_hidden_changes_share_history",
+        "test_historical_limitations_and_validation",
+        "test_workspace_control_is_independently_accepted",
         "test_custom",
         "test_export_is_self_contained",
-        "test_http"
+        "test_http",
+        "test_transfer_optional_and_independent"
       ]
     },
     "lg": {
@@ -34,26 +48,32 @@
       ]
     }
   },
+  "replay": {
+    "study": true,
+    "prose": true,
+    "engines": [
+      "LangGraph",
+      "PydanticAI"
+    ]
+  },
   "browser": {
-    "name": "Edge",
-    "mode": "headless",
-    "viewports": [
-      [
-        1380,
-        900
-      ],
-      [
-        390,
-        844
-      ]
+    "name": "Chrome",
+    "headless": true,
+    "modes": [
+      "local",
+      "offline"
+    ],
+    "widths": [
+      1280,
+      390
     ],
     "checks": [
-      "local rerun",
-      "json equals frozen data",
-      "strategy matrix",
-      "custom form",
-      "offline report",
-      "no page overflow at 390px"
+      "8 filter states",
+      "paired results",
+      "prose control",
+      "both JSON downloads",
+      "no horizontal overflow",
+      "no JS errors"
     ]
   }
 }

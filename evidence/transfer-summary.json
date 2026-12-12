@@ -1,0 +1,312 @@
+{
+  "follow_up": {
+    "cases": 12,
+    "improved": 0,
+    "tied": 12,
+    "worse": 0,
+    "identical_decisions": 24,
+    "paired_decisions": 24
+  },
+  "prose": {
+    "total": 24,
+    "passed": 24,
+    "failures": {},
+    "missed": 0,
+    "redone": 0,
+    "stale": 0,
+    "revived": 0,
+    "executed": 28,
+    "blocked_errors": 0,
+    "invalid": 0
+  },
+  "vs_evidence": {
+    "baseline": {
+      "cases": 12,
+      "improved": 8,
+      "tied": 4,
+      "worse": 0,
+      "identical_decisions": 16,
+      "paired_decisions": 48
+    },
+    "structured": {
+      "cases": 12,
+      "improved": 7,
+      "tied": 5,
+      "worse": 0,
+      "identical_decisions": 20,
+      "paired_decisions": 48
+    }
+  },
+  "arms": {
+    "baseline": {
+      "model": {
+        "total": 48,
+        "passed": 16,
+        "failures": {
+          "B.missed": 4,
+          "A.stale": 12,
+          "C.stale": 4,
+          "C.revived": 4,
+          "B.stale": 4,
+          "C.missed": 4
+        },
+        "missed": 12,
+        "redone": 0,
+        "stale": 32,
+        "revived": 12,
+        "executed": 24,
+        "blocked_errors": 4,
+        "invalid": 0
+      },
+      "same_view_rule": {
+        "total": 12,
+        "passed": 4,
+        "failures": {
+          "B.missed": 1,
+          "A.stale": 3,
+          "C.stale": 1,
+          "C.revived": 1,
+          "B.stale": 1,
+          "C.missed": 1
+        },
+        "missed": 3,
+        "redone": 0,
+        "stale": 8,
+        "revived": 3,
+        "executed": 6,
+        "blocked_errors": 1,
+        "invalid": 0
+      },
+      "action_agreement_with_rule": 48,
+      "stable_cases": 12,
+      "rule_decisions": {
+        "wh_04": "reuse,reuse,reuse,reuse",
+        "wh_02": "reuse,reuse,cancel,reuse",
+        "wh_03": "reuse,reuse,reuse,reuse",
+        "wh_06": "reuse,cancel,reuse,skip",
+        "wh_01": "reuse,reuse,reuse,reuse",
+        "wh_05": "reuse,run,reuse,run",
+        "cf_06": "reuse,run,reuse,run",
+        "cf_02": "reuse,reuse,reuse,reuse",
+        "cf_04": "cancel,skip,reuse,skip",
+        "cf_03": "reuse,reuse,reuse,reuse",
+        "cf_05": "reuse,run,reuse,run",
+        "cf_01": "reuse,reuse,reuse,reuse"
+      },
+      "by_repeat": {
+        "1": {
+          "total": 24,
+          "passed": 8,
+          "failures": {
+            "B.missed": 2,
+            "A.stale": 6,
+            "C.stale": 2,
+            "C.revived": 2,
+            "B.stale": 2,
+            "C.missed": 2
+          },
+          "missed": 6,
+          "redone": 0,
+          "stale": 16,
+          "revived": 6,
+          "executed": 12,
+          "blocked_errors": 2,
+          "invalid": 0
+        },
+        "2": {
+          "total": 24,
+          "passed": 8,
+          "failures": {
+            "A.stale": 6,
+            "B.missed": 2,
+            "C.stale": 2,
+            "C.revived": 2,
+            "C.missed": 2,
+            "B.stale": 2
+          },
+          "missed": 6,
+          "redone": 0,
+          "stale": 16,
+          "revived": 6,
+          "executed": 12,
+          "blocked_errors": 2,
+          "invalid": 0
+        }
+      }
+    },
+    "structured": {
+      "model": {
+        "total": 48,
+        "passed": 20,
+        "failures": {
+          "B.missed": 4,
+          "A.stale": 12,
+          "C.stale": 4,
+          "B.stale": 4,
+          "C.missed": 4
+        },
+        "missed": 12,
+        "redone": 0,
+        "stale": 32,
+        "revived": 0,
+        "executed": 16,
+        "blocked_errors": 0,
+        "invalid": 0
+      },
+      "same_view_rule": {
+        "total": 12,
+        "passed": 5,
+        "failures": {
+          "B.missed": 1,
+          "A.stale": 3,
+          "C.stale": 1,
+          "B.stale": 1,
+          "C.missed": 1
+        },
+        "missed": 3,
+        "redone": 0,
+        "stale": 8,
+        "revived": 0,
+        "executed": 4,
+        "blocked_errors": 0,
+        "invalid": 0
+      },
+      "action_agreement_with_rule": 48,
+      "stable_cases": 12,
+      "rule_decisions": {
+        "wh_04": "reuse,reuse,reuse,reuse",
+        "wh_02": "reuse,reuse,cancel,reuse",
+        "wh_03": "reuse,reuse,reuse,reuse",
+        "wh_06": "reuse,cancel,reuse,skip",
+        "wh_01": "reuse,reuse,reuse,reuse",
+        "wh_05": "reuse,run,cancel,run",
+        "cf_06": "reuse,run,cancel,skip",
+        "cf_02": "reuse,reuse,reuse,reuse",
+        "cf_04": "cancel,skip,reuse,skip",
+        "cf_03": "reuse,reuse,reuse,reuse",
+        "cf_05": "reuse,run,reuse,cancel",
+        "cf_01": "reuse,reuse,reuse,reuse"
+      },
+      "by_repeat": {
+        "1": {
+          "total": 24,
+          "passed": 10,
+          "failures": {
+            "B.missed": 2,
+            "A.stale": 6,
+            "C.stale": 2,
+            "B.stale": 2,
+            "C.missed": 2
+          },
+          "missed": 6,
+          "redone": 0,
+          "stale": 16,
+          "revived": 0,
+          "executed": 8,
+          "blocked_errors": 0,
+          "invalid": 0
+        },
+        "2": {
+          "total": 24,
+          "passed": 10,
+          "failures": {
+            "A.stale": 6,
+            "B.missed": 2,
+            "C.stale": 2,
+            "C.missed": 2,
+            "B.stale": 2
+          },
+          "missed": 6,
+          "redone": 0,
+          "stale": 16,
+          "revived": 0,
+          "executed": 8,
+          "blocked_errors": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "evidence": {
+      "model": {
+        "total": 48,
+        "passed": 48,
+        "failures": {},
+        "missed": 0,
+        "redone": 0,
+        "stale": 0,
+        "revived": 0,
+        "executed": 56,
+        "blocked_errors": 0,
+        "invalid": 0
+      },
+      "same_view_rule": {
+        "total": 12,
+        "passed": 12,
+        "failures": {},
+        "missed": 0,
+        "redone": 0,
+        "stale": 0,
+        "revived": 0,
+        "executed": 14,
+        "blocked_errors": 0,
+        "invalid": 0
+      },
+      "action_agreement_with_rule": 48,
+      "stable_cases": 12,
+      "rule_decisions": {
+        "wh_04": "reuse,run,reuse,reuse",
+        "wh_02": "reuse,reuse,cancel,reuse",
+        "wh_03": "run,reuse,reuse,run",
+        "wh_06": "reuse,cancel,run,skip",
+        "wh_01": "reuse,reuse,reuse,reuse",
+        "wh_05": "reuse,run,cancel,run",
+        "cf_06": "run,run,cancel,skip",
+        "cf_02": "reuse,run,reuse,reuse",
+        "cf_04": "cancel,skip,reuse,skip",
+        "cf_03": "reuse,reuse,reuse,reuse",
+        "cf_05": "reuse,run,run,cancel",
+        "cf_01": "run,run,reuse,run"
+      },
+      "by_repeat": {
+        "1": {
+          "total": 24,
+          "passed": 24,
+          "failures": {},
+          "missed": 0,
+          "redone": 0,
+          "stale": 0,
+          "revived": 0,
+          "executed": 28,
+          "blocked_errors": 0,
+          "invalid": 0
+        },
+        "2": {
+          "total": 24,
+          "passed": 24,
+          "failures": {},
+          "missed": 0,
+          "redone": 0,
+          "stale": 0,
+          "revived": 0,
+          "executed": 28,
+          "blocked_errors": 0,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "calls": {
+    "primary": {
+      "completed": 24,
+      "median_seconds": 8.8935,
+      "input_tokens": 402990,
+      "output_tokens": 1992
+    },
+    "secondary": {
+      "completed": 4,
+      "median_seconds": 9.2345,
+      "input_tokens": 72492,
+      "output_tokens": 332
+    }
+  }
+}

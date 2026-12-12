@@ -191,7 +191,7 @@ def run_benchmark(path=None):
         counts = {k: sum(r[k] for r in rows) for k in ("missed", "redone", "stale", "revived", "executed")}
         summary.append(dict(strategy=strategy, passed=sum(r["passed"] for r in rows),
                             total=len(rows), **counts))
-    payload = dict(scenarios=[dict(id=i, label=l, description=d) for i, l, d in SCENARIOS],
+    payload = dict(version="0.2.0", scenarios=[dict(id=i, label=l, description=d) for i, l, d in SCENARIOS],
                    strategies=[dict(id=i, label=l) for i, l in STRATEGIES],
                    summary=summary, results=results)
     (root / "results.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
